@@ -1,69 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J4E - Buy Sell Exchange</title>
+<title>J4E - Buy, Sell & Exchange</title>
+<meta name="description" content="J4E Mobile Marketplace - Buy, Sell and Exchange mobile phones.">
 <style>
-body{margin:0;font-family:Arial;background:#f3f5f8;color:#172033}
-header{background:#111827;color:white;padding:20px;text-align:center}
-.logo{font-size:40px;color:#35d0a0;font-weight:bold}
-nav{padding:15px;text-align:center;background:#20334c}
-nav a{color:white;margin:12px;text-decoration:none}
-.hero{background:#172b46;color:white;text-align:center;padding:50px 15px}
-.hero h1{font-size:38px}
-button{background:#16a579;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer}
-.container{max-width:950px;margin:30px auto;padding:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:white;padding:25px;text-align:center;border-radius:12px}
-.icon{font-size:55px}
-footer{background:#111827;color:white;text-align:center;padding:25px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172033}
+header{background:#080b12;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font-size:42px;font-weight:900;letter-spacing:2px}
+.logo .j,.logo .e{color:#ff8a24}
+.logo .four{color:#2588ff}
+.tagline{font-size:12px;letter-spacing:2px;color:#cbd5e1}
+nav{background:#172b46;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 14px;font-weight:bold}
+nav a:hover{color:#ff9a35}
+.hero{background:linear-gradient(135deg,#101c31,#203d62);color:white;text-align:center;padding:75px 15px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:0 0 15px}
+.hero p{font-size:18px;color:#dbeafe}
+.search{max-width:550px;margin:25px auto 0;display:flex;gap:8px}
+.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:8px;font-size:15px}
+button{background:#ff8a24;color:#111827;border:0;padding:13px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+button:hover{background:#ffab55}
+.container{max-width:1100px;margin:35px auto;padding:15px}
+.section-title{text-align:center;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;padding:25px 18px;text-align:center;border-radius:14px;box-shadow:0 4px 15px #17203312}
+.card h2{margin:12px 0}
+.icon{font-size:48px}
+.card p{color:#64748b;line-height:1.5}
+.action{display:inline-block;text-decoration:none;background:#172b46;color:white;padding:12px 20px;border-radius:7px;font-weight:bold}
+.action:hover{background:#294d77}
+.notice{text-align:center;background:#fff7ed;border:1px solid #fed7aa;padding:15px;border-radius:10px;color:#9a3412;margin-top:25px}
+footer{background:#080b12;color:white;text-align:center;padding:30px 15px;margin-top:45px}
+footer p{color:#cbd5e1}
+@media(max-width:650px){
+ header{justify-content:center;text-align:center}
+ nav a{display:inline-block;margin:7px}
+ .grid{grid-template-columns:1fr}
+ .hero{padding:55px 15px}
+ .search{flex-direction:column}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">J4E</div>
-<p>YOUR MOBILE MARKETPLACE</p>
+ <div class="logo"><span class="j">J</span><span class="four">4</span><span class="e">E</span></div>
+ <div class="tagline">YOUR MOBILE MARKETPLACE</div>
 </header>
+
 <nav>
-<a href="#home">Home</a>
-<a href="#buy">Buy</a>
-<a href="#sell">Sell</a>
-<a href="#exchange">Exchange</a>
+ <a href="#home">Home</a>
+ <a href="#buy">Buy</a>
+ <a href="#sell">Sell</a>
+ <a href="#exchange">Exchange</a>
 </nav>
+
 <section class="hero" id="home">
-<h1>Welcome to J4E</h1>
-<p>Buy • Sell • Exchange Mobile Phones</p>
-<p>Your Trusted Mobile Marketplace</p>
+ <h1>Welcome to J4E</h1>
+ <p>Buy • Sell • Exchange Mobile Phones</p>
+ <p>Your Trusted Mobile Marketplace</p>
+ <div class="search">
+  <input id="searchBox" type="search" placeholder="Search mobile phones...">
+  <button onclick="searchMobiles()">Search</button>
+ </div>
 </section>
+
 <div class="container">
-<h2>Explore J4E</h2>
-<div class="grid">
-<div class="card" id="buy">
-<div class="icon">📱</div>
-<h2>Buy Mobile</h2>
-<p>Find your favourite mobile phone.</p>
-<button onclick="alert('Mobile listings coming soon!')">Explore</button>
+ <h2 class="section-title">Explore J4E</h2>
+ <div class="grid">
+  <div class="card" id="buy">
+   <div class="icon">📱</div>
+   <h2>Buy Mobile</h2>
+   <p>Discover mobile phones and find your next device.</p>
+   <a class="action" href="#listings">Explore Phones</a>
+  </div>
+
+  <div class="card" id="sell">
+   <div class="icon">💰</div>
+   <h2>Sell Mobile</h2>
+   <p>Get ready to list your old mobile for sale.</p>
+   <a class="action" href="mailto:contact@j4e.com?subject=Sell%20on%20J4E">Contact Us</a>
+  </div>
+
+  <div class="card" id="exchange">
+   <div class="icon">🔄</div>
+   <h2>Exchange Mobile</h2>
+   <p>Interested in exchanging your old phone?</p>
+   <a class="action" href="mailto:contact@j4e.com?subject=Exchange%20on%20J4E">Contact Us</a>
+  </div>
+ </div>
+
+ <section id="listings">
+  <h2 class="section-title" style="margin-top:45px">Mobile Marketplace</h2>
+  <div class="card">
+   <div class="icon">🛍️</div>
+   <h2>Products Coming Soon</h2>
+   <p>Mobile phone listings will appear here when products are added.</p>
+  </div>
+ </section>
+
+ <div class="notice">
+  <strong>J4E Marketplace</strong><br>
+  Buy • Sell • Exchange — All in one place.
+ </div>
 </div>
-<div class="card" id="sell">
-<div class="icon">💰</div>
-<h2>Sell Mobile</h2>
-<p>List your old mobile for sale.</p>
-<button onclick="alert('Selling feature coming soon!')">Sell Now</button>
-</div>
-<div class="card" id="exchange">
-<div class="icon">🔄</div>
-<h2>Exchange Mobile</h2>
-<p>Exchange your old phone.</p>
-<button onclick="alert('Exchange feature coming soon!')">Exchange</button>
-</div>
-</div>
-</div>
+
 <footer>
-<h2>J4E</h2>
-<p>Buy • Sell • Exchange</p>
-<p>© 2026 J4E</p>
+ <div class="logo"><span class="j">J</span><span class="four">4</span><span class="e">E</span></div>
+ <p>Buy • Sell • Exchange</p>
+ <p>© 2026 J4E. All rights reserved.</p>
 </footer>
+
+<script>
+function searchMobiles(){
+ const query=document.getElementById("searchBox").value.trim();
+ if(!query){
+  alert("Please enter a mobile phone name to search.");
+  return;
+ }
+ alert("Product listings are coming soon. Search: "+query);
+}
+</script>
+
 </body>
 </html>
