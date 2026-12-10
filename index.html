@@ -4,51 +4,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J4E - International Mobile Marketplace</title>
-<meta name="description" content="Buy, Sell and Exchange mobile phones in Pakistan, Saudi Arabia and UAE.">
+<title>J4E - All Professions, One Platform</title>
+<meta name="description" content="Find skilled professionals, hire experts and explore products across Pakistan, Saudi Arabia and UAE.">
 <style>
+:root{--navy:#101c31;--blue:#2588ff;--orange:#ff8a24;--light:#f3f6fb;--muted:#64748b;--green:#087b5c}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#172033}
-header{background:#080b12;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.logo{font-size:42px;font-weight:900;letter-spacing:2px}
-.j,.e{color:#ff8a24}.four{color:#2588ff}
-.tagline{color:#cbd5e1;font-size:12px;letter-spacing:2px}
-nav{background:#172b46;text-align:center;padding:15px}
-nav a{color:white;text-decoration:none;margin:0 12px;font-weight:bold}
-.hero{background:linear-gradient(135deg,#101c31,#203d62);color:white;text-align:center;padding:55px 15px}
-.hero h1{font-size:clamp(30px,5vw,46px)}
-.hero p{color:#dbeafe}
-.container{max-width:1100px;margin:30px auto;padding:15px}
-.section-title{text-align:center;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card,.panel{background:white;padding:22px;border-radius:13px;box-shadow:0 4px 15px #17203312}
-.card{text-align:center}
-.icon{font-size:43px}
-button,.btn{background:#ff8a24;color:#111827;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#172033}
+header{background:#080b12;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:39px;font-weight:900;letter-spacing:2px}
+.j,.e{color:var(--orange)}.four{color:var(--blue)}
+.tagline{font-size:11px;letter-spacing:2px;color:#cbd5e1}
+.countries{font-size:14px}
+nav{background:#172b46;padding:14px 5%;display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--orange)}
+.hero{background:linear-gradient(135deg,#101c31,#244c78);color:white;text-align:center;padding:65px 18px 58px}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero p{color:#dbeafe;font-size:17px;line-height:1.6}
+.hero-search{max-width:720px;margin:28px auto 0;display:flex;gap:9px;background:white;padding:8px;border-radius:10px}
+.hero-search input{flex:1;min-width:0;border:0;padding:13px;font-size:15px;outline:none}
+button,.btn{background:var(--orange);color:#111827;border:0;padding:13px 19px;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
 button:hover,.btn:hover{background:#ffad58}
+.container{max-width:1120px;margin:38px auto;padding:0 17px}
+.section-head{text-align:center;margin-bottom:25px}
+.section-head h2{font-size:29px;margin:0 0 9px}
+.section-head p{color:var(--muted);margin:0;line-height:1.6}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.category{background:white;padding:22px 12px;text-align:center;border-radius:12px;box-shadow:0 4px 15px #1720330c;cursor:pointer;border:1px solid #e7edf5}
+.category:hover{border-color:var(--blue);transform:translateY(-2px)}
+.category .icon{font-size:35px}
+.category h3{font-size:15px;margin:10px 0 5px}
+.category p{font-size:12px;color:var(--muted);margin:0}
+.panel{background:white;padding:25px;border-radius:13px;box-shadow:0 4px 18px #17203310}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:11px;margin:20px 0}
 input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
-label{display:block;font-weight:bold;margin:13px 0 6px}
+label{display:block;font-weight:bold;margin:13px 0 6px;font-size:14px}
+.providers{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.provider{background:white;border-radius:12px;padding:20px;box-shadow:0 4px 15px #17203310}
+.provider-top{display:flex;align-items:center;gap:13px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#e5efff;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.provider h3{margin:0 0 5px;font-size:17px}
+.provider .profession{color:var(--blue);font-size:13px;font-weight:bold}
+.meta{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}
+.tag{display:inline-block;background:#edf4ff;color:#24558e;padding:5px 8px;border-radius:5px;font-size:11px;margin:3px 3px 0 0}
+.provider .btn{margin-top:14px;width:100%;text-align:center}
+.secondary{background:#e9f1fb;color:#173c68}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 4px 15px #17203310}
+.product .icon{font-size:42px}
+.product h3{margin:9px 0}
+.product p{color:var(--muted);font-size:13px;line-height:1.5}
+.product .btn{margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.step{background:white;padding:22px;border-radius:12px;text-align:center}
+.step .icon{font-size:34px}
+.step h3{margin:10px 0}
+.step p{font-size:13px;color:var(--muted);line-height:1.6}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .full{grid-column:1/-1}
-.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #17203312}
-.product img{width:100%;height:190px;object-fit:cover;background:#e2e8f0}
-.product-info{padding:15px}
-.product-info h3{margin:5px 0}
-.price{font-size:21px;font-weight:bold;color:#087b5c}
-.meta{color:#64748b;font-size:13px;line-height:1.7}
-.whatsapp{display:block;text-align:center;background:#168b55;color:white;text-decoration:none;padding:11px;border-radius:7px;margin-top:12px;font-weight:bold}
-.notice{background:#fff7ed;color:#9a3412;padding:14px;border-radius:9px;margin:15px 0;font-size:14px}
-.empty{text-align:center;padding:30px;background:white;border-radius:10px;color:#64748b}
-footer{background:#080b12;color:white;text-align:center;padding:30px;margin-top:40px}
-footer p{color:#cbd5e1}
-@media(max-width:700px){
- .grid,.products{grid-template-columns:1fr}
+.notice{background:#fff7ed;color:#9a3412;padding:13px;border-radius:8px;font-size:13px;line-height:1.5;margin:15px 0}
+.empty{text-align:center;padding:25px;color:var(--muted);background:white;border-radius:10px;display:none}
+footer{background:#080b12;color:white;text-align:center;padding:32px 15px;margin-top:50px}
+footer p{color:#cbd5e1;font-size:13px}
+footer a{color:#dbeafe;text-decoration:none;margin:0 8px}
+@media(max-width:800px){
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .providers,.products{grid-template-columns:repeat(2,1fr)}
+ .filters{grid-template-columns:1fr 1fr}
+ .filters input{grid-column:1/-1}
+}
+@media(max-width:560px){
+ header{justify-content:center;text-align:center}
+ nav{gap:15px}
+ .hero-search{flex-direction:column}
+ .providers,.products,.steps{grid-template-columns:1fr}
  .form-grid,.filters{grid-template-columns:1fr}
  .full{grid-column:auto}
- header{justify-content:center;text-align:center}
- nav a{display:inline-block;margin:7px}
+ .filters input{grid-column:auto}
 }
 </style>
 </head>
@@ -57,295 +90,194 @@ footer p{color:#cbd5e1}
 <header>
  <div>
   <div class="logo"><span class="j">J</span><span class="four">4</span><span class="e">E</span></div>
-  <div class="tagline">YOUR INTERNATIONAL MARKETPLACE</div>
+  <div class="tagline">ALL PROFESSIONS, ONE PLATFORM</div>
  </div>
- <div>🇵🇰 Pakistan | 🇸🇦 Saudi Arabia | 🇦🇪 UAE</div>
+ <div class="countries">🇵🇰 Pakistan | 🇸🇦 Saudi Arabia | 🇦🇪 UAE</div>
 </header>
 
 <nav>
  <a href="#home">Home</a>
- <a href="#marketplace">Buy</a>
- <a href="#add">Sell</a>
- <a href="#add">Exchange</a>
+ <a href="#services">Find Professionals</a>
+ <a href="#join">Join as Professional</a>
+ <a href="#products">Buy & Sell</a>
+ <a href="#exchange">Exchange</a>
 </nav>
 
 <section class="hero" id="home">
- <h1>Welcome to J4E</h1>
- <p>Buy • Sell • Exchange Mobile Phones</p>
- <p>Pakistan | Saudi Arabia | United Arab Emirates</p>
- <a href="#marketplace" class="btn">Explore Marketplace</a>
+ <h1>Find the Right Professional</h1>
+ <p>Discover skilled workers, trusted experts and professional companies.<br>One platform connecting people across countries.</p>
+ <div class="hero-search">
+  <input id="mainSearch" placeholder="What service do you need? e.g. Electrician, AC Technician">
+  <button type="button" onclick="searchProfessionals()">Search Services</button>
+ </div>
+ <p style="font-size:13px;margin-top:17px">Pakistan 🇵🇰 &nbsp; Saudi Arabia 🇸🇦 &nbsp; UAE 🇦🇪</p>
 </section>
 
-<div class="container">
- <h2 class="section-title">Explore J4E</h2>
- <div class="grid">
-  <div class="card">
-   <div class="icon">📱</div>
-   <h2>Buy Mobile</h2>
-   <p>Find phones from all three countries.</p>
-   <a class="btn" href="#marketplace">Explore</a>
-  </div>
-  <div class="card">
-   <div class="icon">💰</div>
-   <h2>Sell Mobile</h2>
-   <p>Post your phone for interested buyers.</p>
-   <a class="btn" href="#add">Add Product</a>
-  </div>
-  <div class="card">
-   <div class="icon">🔄</div>
-   <h2>Exchange Mobile</h2>
-   <p>Find someone interested in an exchange.</p>
-   <a class="btn" href="#add">Post Exchange</a>
-  </div>
+<section class="container" id="services">
+ <div class="section-head">
+  <h2>Explore Professional Services</h2>
+  <p>Find the right skills for your home, business or project.</p>
  </div>
-</div>
-
-<div class="container" id="add">
- <div class="panel">
-  <h2>➕ Add Your Mobile</h2>
-  <p>Enter your product details to create a listing.</p>
-  <form id="productForm">
-   <div class="form-grid">
-    <div class="full">
-     <label>Product Photo *</label>
-     <input type="file" id="photo" accept="image/*" required>
-    </div>
-    <div>
-     <label>Listing Type *</label>
-     <select id="type" required>
-      <option value="Buy / Sale">For Sale</option>
-      <option value="Exchange">Exchange</option>
-     </select>
-    </div>
-    <div>
-     <label>Brand *</label>
-     <input id="brand" placeholder="e.g. Apple, Samsung" required>
-    </div>
-    <div>
-     <label>Model *</label>
-     <input id="model" placeholder="e.g. iPhone 15 Pro" required>
-    </div>
-    <div>
-     <label>Condition *</label>
-     <select id="condition" required>
-      <option value="">Select condition</option>
-      <option>New</option>
-      <option>Used - Excellent</option>
-      <option>Used - Good</option>
-      <option>Used - Fair</option>
-     </select>
-    </div>
-    <div>
-     <label>Country *</label>
-     <select id="country" required>
-      <option value="">Select country</option>
-      <option value="Pakistan">🇵🇰 Pakistan</option>
-      <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
-      <option value="UAE">🇦🇪 UAE</option>
-     </select>
-    </div>
-    <div>
-     <label>City *</label>
-     <input id="city" placeholder="Enter city" required>
-    </div>
-    <div>
-     <label>Price *</label>
-     <input id="price" type="number" min="0" placeholder="Enter price" required>
-    </div>
-    <div>
-     <label>Currency</label>
-     <select id="currency">
-      <option value="PKR">PKR - Pakistani Rupee</option>
-      <option value="SAR">SAR - Saudi Riyal</option>
-      <option value="AED">AED - UAE Dirham</option>
-     </select>
-    </div>
-    <div>
-     <label>WhatsApp Number *</label>
-     <input id="whatsapp" type="tel" placeholder="e.g. 9665XXXXXXXX" required>
-    </div>
-    <div class="full">
-     <label>Description</label>
-     <textarea id="description" rows="3" placeholder="Phone details, storage, accessories etc."></textarea>
-    </div>
-   </div>
-   <div class="notice">Use your WhatsApp number with country code, for example 9665XXXXXXXX or 923XXXXXXXXX. Do not include the + sign.</div>
-   <button type="submit">Publish Product</button>
-  </form>
+ <div class="categories">
+  <div class="category" onclick="chooseCategory('Plumber')"><div class="icon">🔧</div><h3>Plumbers</h3><p>Repairs and installation</p></div>
+  <div class="category" onclick="chooseCategory('Electrician')"><div class="icon">⚡</div><h3>Electricians</h3><p>Electrical services</p></div>
+  <div class="category" onclick="chooseCategory('AC Technician')"><div class="icon">❄️</div><h3>AC Technicians</h3><p>Cooling and maintenance</p></div>
+  <div class="category" onclick="chooseCategory('Carpenter')"><div class="icon">🪚</div><h3>Carpenters</h3><p>Woodwork and furniture</p></div>
+  <div class="category" onclick="chooseCategory('Painter')"><div class="icon">🎨</div><h3>Painters</h3><p>Painting and decoration</p></div>
+  <div class="category" onclick="chooseCategory('Cleaner')"><div class="icon">🧹</div><h3>Cleaning Services</h3><p>Home and office cleaning</p></div>
+  <div class="category" onclick="chooseCategory('Engineer')"><div class="icon">🏗️</div><h3>Engineers</h3><p>Technical professionals</p></div>
+  <div class="category" onclick="chooseCategory('Designer')"><div class="icon">💻</div><h3>Designers & IT</h3><p>Digital and creative work</p></div>
  </div>
-</div>
+</section>
 
-<div class="container" id="marketplace">
- <h2 class="section-title">🌍 J4E Mobile Marketplace</h2>
+<section class="container">
+ <div class="section-head">
+  <h2>Discover Professionals</h2>
+  <p>Search by profession and location.</p>
+ </div>
  <div class="filters">
-  <input id="search" placeholder="Search brand or model...">
-  <select id="filterCountry">
+  <input id="serviceSearch" placeholder="Search profession or skill">
+  <select id="serviceCountry">
    <option value="All">All Countries</option>
-   <option value="Pakistan">🇵🇰 Pakistan</option>
-   <option value="Saudi Arabia">🇸🇦 Saudi Arabia</option>
-   <option value="UAE">🇦🇪 UAE</option>
+   <option>Pakistan</option><option>Saudi Arabia</option><option>UAE</option>
   </select>
+  <input id="serviceCity" placeholder="City (optional)">
  </div>
- <div id="productList" class="products"></div>
- <div id="empty" class="empty">No products listed yet. Be the first to add a mobile!</div>
-</div>
+ <div class="providers" id="providerList">
+  <article class="provider" data-profession="electrician electrical wiring repairs" data-country="Saudi Arabia" data-city="Riyadh">
+   <div class="provider-top"><div class="avatar">⚡</div><div><h3>Professional Electrician</h3><div class="profession">Electrician</div></div></div>
+   <div class="meta">📍 Riyadh, Saudi Arabia<br>Experience: Profile demo<br>Electrical installation and repairs</div>
+   <span class="tag">Home Services</span><span class="tag">Maintenance</span>
+   <a class="btn secondary" href="#join">View Profile</a>
+  </article>
+  <article class="provider" data-profession="ac technician air conditioning cooling maintenance" data-country="Pakistan" data-city="Multan">
+   <div class="provider-top"><div class="avatar">❄️</div><div><h3>AC Service Professional</h3><div class="profession">AC Technician</div></div></div>
+   <div class="meta">📍 Multan, Pakistan<br>Experience: Profile demo<br>AC installation and maintenance</div>
+   <span class="tag">AC Repair</span><span class="tag">Installation</span>
+   <a class="btn secondary" href="#join">View Profile</a>
+  </article>
+  <article class="provider" data-profession="designer graphic web developer digital" data-country="UAE" data-city="Dubai">
+   <div class="provider-top"><div class="avatar">💻</div><div><h3>Creative Design Professional</h3><div class="profession">Designer</div></div></div>
+   <div class="meta">📍 Dubai, UAE<br>Experience: Profile demo<br>Graphic and digital design</div>
+   <span class="tag">Graphic Design</span><span class="tag">Digital</span>
+   <a class="btn secondary" href="#join">View Profile</a>
+  </article>
+ </div>
+ <div class="empty" id="noProviders">No matching professionals found in this demo.</div>
+</section>
+
+<section class="container" id="join">
+ <div class="panel">
+  <div class="section-head">
+   <h2>Join J4E as a Professional</h2>
+   <p>Create your professional profile and introduce your services to customers.</p>
+  </div>
+  <form id="professionalForm">
+   <div class="form-grid">
+    <div><label>Your Name *</label><input id="proName" required placeholder="Full name"></div>
+    <div><label>Account Type *</label><select id="accountType" required><option value="">Choose type</option><option>Individual Professional</option><option>Professional Company</option></select></div>
+    <div><label>Profession / Service *</label><input id="proProfession" required placeholder="e.g. Electrician, Engineer"></div>
+    <div><label>Experience</label><select id="proExperience"><option>Not specified</option><option>Less than 1 year</option><option>1–3 years</option><option>4–7 years</option><option>8–10 years</option><option>More than 10 years</option></select></div>
+    <div><label>Country *</label><select id="proCountry" required><option value="">Select country</option><option>Pakistan</option><option>Saudi Arabia</option><option>UAE</option></select></div>
+    <div><label>City *</label><input id="proCity" required placeholder="Your city"></div>
+    <div class="full"><label>Describe Your Services *</label><textarea id="proDescription" rows="4" required placeholder="Tell customers about your skills and services..."></textarea></div>
+   </div>
+   <div class="notice">This is a website design preview. Submitting this form does not publish a public profile or create an account yet. Secure registration and profile storage will be connected in the next development stage.</div>
+   <button type="submit">Preview My Profile</button>
+  </form>
+  <div id="formMessage" class="empty"></div>
+ </div>
+</section>
+
+<section class="container" id="products">
+ <div class="section-head">
+  <h2>Buy & Sell Products</h2>
+  <p>Explore products from people and businesses across our marketplace.</p>
+ </div>
+ <div class="products">
+  <div class="product"><div class="icon">📱</div><h3>Mobile Phones</h3><p>Buy and sell new or used mobile phones.</p><a class="btn" href="#productNotice">Explore Products</a></div>
+  <div class="product"><div class="icon">💻</div><h3>Electronics</h3><p>Discover computers, accessories and electronics.</p><a class="btn" href="#productNotice">Explore Products</a></div>
+  <div class="product"><div class="icon">🛍️</div><h3>Other Products</h3><p>More categories for buyers and sellers.</p><a class="btn" href="#productNotice">Explore Products</a></div>
+ </div>
+ <div id="productNotice" class="notice">Product listings and seller accounts will be connected in the next development stage.</div>
+</section>
+
+<section class="container" id="exchange">
+ <div class="section-head">
+  <h2>Exchange Products</h2>
+  <p>Give your products a new home through exchange.</p>
+ </div>
+ <div class="panel" style="text-align:center">
+  <div style="font-size:42px">🔄</div>
+  <h3>Interested in exchanging?</h3>
+  <p style="color:#64748b">Explore exchange opportunities with other J4E members.</p>
+  <a class="btn" href="#products">Explore Marketplace</a>
+ </div>
+</section>
+
+<section class="container">
+ <div class="section-head">
+  <h2>How J4E Works</h2>
+  <p>A simple way to connect customers and professionals.</p>
+ </div>
+ <div class="steps">
+  <div class="step"><div class="icon">🔎</div><h3>1. Find</h3><p>Search for the service or product you need.</p></div>
+  <div class="step"><div class="icon">👤</div><h3>2. Compare</h3><p>Review professional profiles, skills and work portfolios.</p></div>
+  <div class="step"><div class="icon">🤝</div><h3>3. Connect</h3><p>Contact providers and send service requests through J4E.</p></div>
+ </div>
+</section>
 
 <footer>
  <div class="logo"><span class="j">J</span><span class="four">4</span><span class="e">E</span></div>
- <p>Buy • Sell • Exchange</p>
- <p>Pakistan | Saudi Arabia | UAE</p>
+ <p>ALL PROFESSIONS, ONE PLATFORM</p>
+ <p>Pakistan 🇵🇰 | Saudi Arabia 🇸🇦 | UAE 🇦🇪</p>
+ <p><a href="#services">Find Professionals</a><a href="#join">Join J4E</a><a href="#products">Buy & Sell</a></p>
  <p>© 2026 J4E. All rights reserved.</p>
 </footer>
 
 <script>
-const STORAGE_KEY="j4e_products_v1";
-let products=[];
-
-try {
- products=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
- if(!Array.isArray(products)) products=[];
-} catch(error) {
- products=[];
+function searchProfessionals(){
+ const value=document.getElementById("mainSearch").value.trim();
+ document.getElementById("serviceSearch").value=value;
+ document.getElementById("services").scrollIntoView({behavior:"smooth"});
+ filterProfessionals();
 }
-
-const $=id=>document.getElementById(id);
-
-$("country").addEventListener("change",()=>{
- const currencies={
-  "Pakistan":"PKR",
-  "Saudi Arabia":"SAR",
-  "UAE":"AED"
- };
- $("currency").value=currencies[$("country").value]||"PKR";
+function chooseCategory(name){
+ document.getElementById("serviceSearch").value=name;
+ filterProfessionals();
+ document.getElementById("serviceSearch").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function filterProfessionals(){
+ const query=document.getElementById("serviceSearch").value.toLowerCase().trim();
+ const country=document.getElementById("serviceCountry").value;
+ const city=document.getElementById("serviceCity").value.toLowerCase().trim();
+ let visible=0;
+ document.querySelectorAll(".provider").forEach(card=>{
+  const profession=card.dataset.profession.toLowerCase();
+  const cardCountry=card.dataset.country;
+  const cardCity=card.dataset.city.toLowerCase();
+  const match=(profession.includes(query)||!query)&&
+   (country==="All"||cardCountry===country)&&
+   (cardCity.includes(city)||!city);
+  card.style.display=match?"block":"none";
+  if(match)visible++;
+ });
+ document.getElementById("noProviders").style.display=visible?"none":"block";
+}
+["serviceSearch","serviceCountry","serviceCity"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",filterProfessionals);
+ document.getElementById(id).addEventListener("change",filterProfessionals);
 });
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
-
-function saveProducts(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(products));
-  return true;
- }catch(error){
-  alert("Browser storage is full. Try a smaller photo or remove old listings.");
-  return false;
- }
-}
-
-function renderProducts(){
- const list=$("productList");
- const country=$("filterCountry").value;
- const query=$("search").value.trim().toLowerCase();
-
- const filtered=products.filter(p=>{
-  const matchesCountry=country==="All"||p.country===country;
-  const matchesSearch=(p.brand+" "+p.model).toLowerCase().includes(query);
-  return matchesCountry&&matchesSearch;
- });
-
- list.innerHTML="";
- $("empty").style.display=filtered.length?"none":"block";
-
- filtered.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  const image=document.createElement("img");
-  image.src=p.photo;
-  image.alt=p.brand+" "+p.model;
-  const info=document.createElement("div");
-  info.className="product-info";
-  info.innerHTML=`
-   <div class="meta">${safe(p.type)} · ${safe(p.condition)}</div>
-   <h3>${safe(p.brand)} ${safe(p.model)}</h3>
-   <div class="price">${safe(p.currency)} ${safe(p.price)}</div>
-   <div class="meta">📍 ${safe(p.city)}, ${safe(p.country)}</div>
-   <p>${safe(p.description)}</p>
-   <a class="whatsapp" target="_blank" rel="noopener" href="https://wa.me/${safe(p.whatsapp)}?text=${encodeURIComponent("Hello, I am interested in your "+p.brand+" "+p.model+" listing on J4E.")}">Contact Seller on WhatsApp</a>
-  `;
-  card.append(image,info);
-  list.appendChild(card);
- });
-}
-
-function compressImage(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>{
-    const max=850;
-    const scale=Math.min(1,max/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",0.68));
-   };
-   img.onerror=()=>reject(new Error("Image could not be opened."));
-   img.src=reader.result;
-  };
-  reader.onerror=()=>reject(new Error("Image could not be read."));
-  reader.readAsDataURL(file);
- });
-}
-
-$("productForm").addEventListener("submit",async event=>{
+document.getElementById("professionalForm").addEventListener("submit",function(event){
  event.preventDefault();
- const file=$("photo").files[0];
- if(!file||!file.type.startsWith("image/")){
-  alert("Please select a valid product photo.");
-  return;
- }
- const phone=$("whatsapp").value.replace(/\D/g,"");
- if(phone.length<9||phone.length>15){
-  alert("Please enter a valid WhatsApp number with country code.");
-  return;
- }
- const button=$("productForm").querySelector("button");
- button.disabled=true;
- button.textContent="Preparing product...";
-
- try{
-  const photo=await compressImage(file);
-  const product={
-   id:Date.now(),
-   photo,
-   type:$("type").value,
-   brand:$("brand").value.trim(),
-   model:$("model").value.trim(),
-   condition:$("condition").value,
-   country:$("country").value,
-   city:$("city").value.trim(),
-   price:$("price").value,
-   currency:$("currency").value,
-   whatsapp:phone,
-   description:$("description").value.trim()
-  };
-  products.unshift(product);
-  if(!saveProducts()){
-   products.shift();
-   return;
-  }
-  $("productForm").reset();
-  $("currency").value="PKR";
-  renderProducts();
-  $("marketplace").scrollIntoView({behavior:"smooth"});
-  alert("Product added in this browser!");
- }catch(error){
-  alert(error.message||"Could not add product.");
- }finally{
-  button.disabled=false;
-  button.textContent="Publish Product";
- }
+ const name=document.getElementById("proName").value.trim();
+ const profession=document.getElementById("proProfession").value.trim();
+ const country=document.getElementById("proCountry").value;
+ const city=document.getElementById("proCity").value.trim();
+ const message=document.getElementById("formMessage");
+ message.style.display="block";
+ message.textContent="Preview received for "+name+" — "+profession+", "+city+", "+country+". This is only a local design preview; your profile has not been published.";
 });
-
-$("filterCountry").addEventListener("change",renderProducts);
-$("search").addEventListener("input",renderProducts);
-renderProducts();
 </script>
 </body>
 </html>
