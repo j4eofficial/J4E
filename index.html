@@ -231,10 +231,11 @@ footer p{color:#cbd5e1;font-size:13px}
  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
  import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  updateProfile,
-  signOut
+ createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+updateProfile,
+signOut,
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -249,6 +250,32 @@ const firebaseConfig = {
 
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
+ onAuthStateChanged(auth, (user) => {
+  const section = document.getElementById("authSection");
+  section.innerHTML = "";
+
+  if (user) {
+    const welcome = document.createElement("span");
+    welcome.textContent = "Welcome, " + (user.displayName || user.email);
+    welcome.style.color = "white";
+    section.appendChild(welcome);
+
+    const logoutBtn = document.createElement("button");
+    logoutBtn.textContent = "Logout";
+    logoutBtn.onclick = () => signOut(auth);
+    section.appendChild(logoutBtn);
+  } else {
+    const loginBtn = document.createElement("button");
+    loginBtn.textContent = "Login";
+ loginBtn.onclick = () => window.showLogin();
+    section.appendChild(loginBtn);
+
+    const signupBtn = document.createElement("button");
+    signupBtn.textContent = "Sign Up";
+signupBtn.onclick = () => window.showSignup();
+    section.appendChild(signupBtn);
+  }
+});
  window.auth = auth;
  window.signupUser = async function() {
   const name = document.getElementById("signupName").value.trim();
