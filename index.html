@@ -293,6 +293,10 @@ signupBtn.onclick = () => window.showSignup();
     const result = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(result.user, { displayName: name });
     message.textContent = "Account created successfully!";
+   closeAuth();
+document.getElementById("marketplace").scrollIntoView({
+  behavior: "smooth"
+});
   } catch (error) {
     message.textContent = error.message;
   }
@@ -307,6 +311,10 @@ window.loginUser = async function() {
   try {
     await signInWithEmailAndPassword(auth, email, password);
     message.textContent = "Login successful!";
+   closeAuth();
+document.getElementById("marketplace").scrollIntoView({
+  behavior: "smooth"
+});
   } catch (error) {
     message.textContent = error.message;
   }
