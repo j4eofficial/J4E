@@ -206,6 +206,22 @@ footer p{color:#cbd5e1;font-size:13px}
 </footer>
 
 <script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNbsAAntbM5Mf7SFUrDV2voMAdgp6YOVc",
+  authDomain: "j4e-marketplace.firebaseapp.com",
+  projectId: "j4e-marketplace",
+  storageBucket: "j4e-marketplace.firebasestorage.app",
+  messagingSenderId: "272407342621",
+  appId: "1:272407342621:web:5c74296512f8198fb320f4"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
 const demoProducts=[
  {id:1,name:"iPhone 14 Pro",type:"Auction",category:"Mobile Phones",country:"Pakistan",city:"Multan",currency:"PKR",price:150000,description:"Used phone in good condition. Demo listing.",icon:"📱",bids:2},
  {id:2,name:"Laptop - Core i7",type:"Fixed Price",category:"Electronics",country:"Saudi Arabia",city:"Riyadh",currency:"SAR",price:1800,description:"Laptop in good working condition. Demo listing.",icon:"💻"},
@@ -315,6 +331,9 @@ document.getElementById("listingForm").addEventListener("submit",function(e){
  renderProducts();
  document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});
 });
+ window.setMode = setMode;
+window.renderProducts = renderProducts;
+window.setCurrency = setCurrency;
 setCurrency();
 renderProducts();
 </script>
