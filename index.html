@@ -363,6 +363,23 @@ document.getElementById("listingForm").addEventListener("submit",function(e){
  renderProducts();
  document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});
 });
+ window.showLogin = function() {
+  document.getElementById("authForms").style.display = "block";
+  document.getElementById("loginForm").style.display = "block";
+  document.getElementById("signupForm").style.display = "none";
+  document.getElementById("authMessage").textContent = "";
+};
+
+window.showSignup = function() {
+  document.getElementById("authForms").style.display = "block";
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("signupForm").style.display = "block";
+  document.getElementById("authMessage").textContent = "";
+};
+
+window.closeAuth = function() {
+  document.getElementById("authForms").style.display = "none";
+};
  window.setMode = setMode;
 window.renderProducts = renderProducts;
 window.setCurrency = setCurrency;
