@@ -325,148 +325,42 @@ document.getElementById("marketplace").scrollIntoView({
   }
 };
 const db = getFirestore(firebaseApp);
- async function saveProductToFirestore(product) {
+async function saveProductToFirestore(product) {
   try {
+    if (!auth.currentUser) {
+      alert("Please login before listing a product.");
+      return false;
+    }
+
+    product.createdBy = auth.currentUser.uid;
+    product.status = "active";
+
     await addDoc(collection(db, "products"), product);
+
     alert("Product saved successfully!");
+    return true;
+
   } catch (error) {
     console.error("Firestore error:", error);
     alert("Product save failed: " + error.message);
+    return false;
   }
 }
-const demoProducts=[
- {id:1,name:"iPhone 14 Pro",type:"Auction",category:"Mobile Phones",country:"Pakistan",city:"Multan",currency:"PKR",price:150000,description:"Used phone in good condition. Demo listing.",icon:"📱",bids:2},
- {id:2,name:"Laptop - Core i7",type:"Fixed Price",category:"Electronics",country:"Saudi Arabia",city:"Riyadh",currency:"SAR",price:1800,description:"Laptop in good working condition. Demo listing.",icon:"💻"},
- {id:3,name:"Samsung Smartphone",type:"Exchange",category:"Mobile Phones",country:"UAE",city:"Dubai",currency:"AED",price:0,description:"Interested in exchanging for another smartphone. Demo listing.",icon:"📱"}
-];
-let products=[];
-try{products=JSON.parse(localStorage.getItem("j4e_phase1_products")||"[]")}catch(e){products=[]}
-let currentMode="All";
-
-function saveProducts(){
- localStorage.setItem("j4e_phase1_products",JSON.stringify(products));
-}
-function setMode(mode,element){
- currentMode=mode;
- document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
- if(element)element.classList.add("active");
- renderProducts();
- document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});
-}
-function money(currency,amount){
- return currency+" "+Number(amount).toLocaleString();
-}
-function renderProducts(){
- const list=document.getElementById("productList");
- const q=document.getElementById("search").value.toLowerCase().trim();
- const country=document.getElementById("country").value;
- const category=document.getElementById("category").value;
- const all=[...demoProducts,...products];
- const filtered=all.filter(p=>
-  (currentMode==="All"||p.type===currentMode)&&
-  (country==="All"||p.country===country)&&
-  (category==="All"||p.category===category)&&
-  (p.name+" "+p.description+" "+p.city).toLowerCase().includes(q)
- );
- list.innerHTML="";
- document.getElementById("empty").classList.toggle("hidden",filtered.length>0);
- filtered.forEach(p=>{
-  const card=document.createElement("article");
-  card.className="product";
-  const priceText=p.type==="Exchange"?"Open to exchange":money(p.currency,p.price);
-  let action="";
-  if(p.type==="Auction"){
-   action='<button type="button">Place Demo Bid</button>';
-  }else if(p.type==="Exchange"){
-   action='<button type="button">Make Demo Exchange Offer</button>';
-  }else{
-   action='<button type="button">Buy - Demo Only</button>';
-  }
-  card.innerHTML='<div class="photo">'+p.icon+'</div>'+
-   '<p><span class="badge">'+p.type+'</span></p>'+
-   '<h3></h3><div class="price"></div>'+
-   '<p class="meta"></p><p></p>'+action;
-  card.querySelector("h3").textContent=p.name;
-  card.querySelector(".price").textContent=priceText;
-  card.querySelector(".meta").textContent="📍 "+p.city+", "+p.country;
-  card.querySelectorAll("p")[2].textContent=p.description;
-  card.querySelector("button").addEventListener("click",()=>{
-   if(p.type==="Auction"){
-    const bid=prompt("Enter your demo bid in "+p.currency);
-    if(bid&&Number(bid)>Number(p.price)){
-     alert("Demo bid recorded locally. Real bidding will be connected later.");
-    }else if(bid){alert("Your bid must be higher than the displayed price.");}
-   }else if(p.type==="Exchange"){
-    const offer=prompt("Describe the product you want to offer:");
-    if(offer)alert("Demo exchange offer: "+offer+". No real offer has been sent.");
-   }else{
-    alert("This is a demo listing. Real purchases will be enabled after secure setup.");
-   }
-  });
-  list.appendChild(card);
- });
-}
-function setCurrency(){
- const c=document.getElementById("newCountry").value;
- document.getElementById("currency").value=
-  c==="Pakistan"?"PKR":c==="Saudi Arabia"?"SAR":"AED";
-}
-document.getElementById("type").addEventListener("change",function(){
- document.getElementById("priceLabel").textContent=
-  this.value==="Auction"?"Starting Bid Price *":
-  this.value==="Exchange"?"Estimated Value (optional)":"Fixed Price *";
- document.getElementById("price").required=this.value!=="Exchange";
-});
-document.getElementById("listingForm").addEventListener("submit",async function(e){
- e.preventDefault();
- const type=document.getElementById("type").value;
- const item={
-  
-  id:Date.now(),
-  name:document.getElementById("name").value.trim(),
-  type,
-  category:document.getElementById("newCategory").value,
-  country:document.getElementById("newCountry").value,
-  city:document.getElementById("city").value.trim(),
-  currency:document.getElementById("currency").value,
-  price:Number(document.getElementById("price").value)||0,
-  description:document.getElementById("description").value.trim(),
-  icon:document.getElementById("newCategory").value==="Mobile Phones"?"📱":
-       document.getElementById("newCategory").value==="Electronics"?"💻":
-       document.getElementById("newCategory").value==="Vehicles"?"🚗":"📦"
- };
- await saveProductToFirestore(item);
- products.unshift(item);
- saveProducts();
- this.reset();
- setCurrency();
- document.getElementById("formMessage").textContent=
-  "Your demo listing has been added to this browser. It is not published online.";
- renderProducts();
- document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});
-});
  window.showLogin = function() {
   document.getElementById("authForms").style.display = "block";
   document.getElementById("loginForm").style.display = "block";
   document.getElementById("signupForm").style.display = "none";
-  document.getElementById("authMessage").textContent = "";
 };
 
 window.showSignup = function() {
   document.getElementById("authForms").style.display = "block";
   document.getElementById("loginForm").style.display = "none";
   document.getElementById("signupForm").style.display = "block";
-  document.getElementById("authMessage").textContent = "";
 };
 
 window.closeAuth = function() {
   document.getElementById("authForms").style.display = "none";
 };
- window.setMode = setMode;
-window.renderProducts = renderProducts;
-window.setCurrency = setCurrency;
-setCurrency();
-renderProducts();
-</script>
+ </script>
 </body>
 </html>
