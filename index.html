@@ -453,7 +453,7 @@ const filtered = allProducts.filter(function(product) {
       <span class="badge">${product.type}</span>
       <h3>${product.name}</h3>
       <p>${product.description}</p>
-      <div class="price">${product.price ? product.price + " " + product.currency : "Exchange"}</div>
+     <div class="price">${product.type === "Exchange" ? "Exchange" : product.price + " " + product.currency}</div>
       <div class="meta">${product.city}, ${product.country}</div>
     `;
 
