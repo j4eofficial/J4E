@@ -142,6 +142,19 @@ footer p{color:#cbd5e1;font-size:13px}
    <option value="All">All Categories</option>
    <option>Mobile Phones</option><option>Electronics</option><option>Vehicles</option><option>Other</option>
   </select>
+  <div id="auctionDurationBox" style="display:none;">
+  <label>Auction Duration</label>
+  <select id="auctionDuration">
+    <option value="1">1 Minute</option>
+    <option value="5">5 Minutes</option>
+    <option value="15">15 Minutes</option>
+    <option value="30">30 Minutes</option>
+    <option value="60">1 Hour</option>
+    <option value="360">6 Hours</option>
+    <option value="720">12 Hours</option>
+    <option value="1440">24 Hours</option>
+  </select>
+</div>
  </div>
  <div class="products" id="productList"></div>
  <div id="empty" class="empty hidden">No matching products found.</div>
@@ -402,8 +415,14 @@ let products = [];
       country: "Pakistan",
       city: "Multan",
       currency: "PKR",
-      price: 150000,
-      description: "Used phone in good condition.",
+price: 150000,
+startingPrice: 150000,
+highestBid: 150000,
+bidCount: 0,
+auctionDuration: 1,
+auctionEndTime: null,
+auctionExtended: false,
+description: "Used phone in good condition.",
       icon: "📱"
     },
     {
@@ -455,14 +474,55 @@ const filtered = allProducts.filter(function(product) {
       <p>${product.description}</p>
      <div class="price">${product.type === "Exchange" ? "Exchange" : product.price + " " + product.currency}</div>
       <div class="meta">${product.city}, ${product.country}</div>
+      ${product.type === "Auction" ? `
+  <div class="auction-info">
+    <p>Starting Price: ${product.startingPrice} ${product.currency}</p>
+    <p>Highest Bid: ${product.highestBid} ${product.currency}</p>
+    <p>Total Bids: ${product.bidCount}</p>
+   <p>Auction Duration: ${product.auctionDuration >= 1440 ? "24 Hours" : product.auctionDuration >= 60 ? (product.auctionDuration / 60) + " Hours" : product.auctionDuration + " Minutes"}</p>
+   <p>Time Remaining: <span class="auction-timer" data-end="${product.auctionEndTime}">Loading...</span></p>
+  </div>
+` : ""}
     `;
 
     productList.appendChild(card);
+   const timer = card.querySelector(".auction-timer");
+
+if (timer) {
+  function updateAuctionTimer() {
+    const endTime = Number(timer.dataset.end);
+    const remaining = endTime - Date.now();
+
+    if (remaining <= 0) {
+      timer.textContent = "Auction Ended";
+      return;
+    }
+
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timer.textContent =
+      hours + "h " + minutes + "m " + seconds + "s";
+  }
+
+  updateAuctionTimer();
+  setInterval(updateAuctionTimer, 1000);
+}
   });
 
   empty.classList.toggle("hidden", filtered.length > 0);
 }
  const typeField = document.getElementById("type");
+ const auctionDurationBox = document.getElementById("auctionDurationBox");
+
+function updateAuctionDurationVisibility() {
+  auctionDurationBox.style.display =
+    typeField.value === "Auction" ? "block" : "none";
+}
+
+typeField.addEventListener("change", updateAuctionDurationVisibility);
+updateAuctionDurationVisibility();
 const priceField = document.getElementById("price");
 const priceLabel = document.getElementById("priceLabel");
 
@@ -480,6 +540,20 @@ updatePriceRequirement();
   const product = {
     name: document.getElementById("name").value.trim(),
     type: document.getElementById("type").value,
+auctionDuration: document.getElementById("type").value === "Auction"
+ auctionEndTime: document.getElementById("type").value === "Auction"
+  ? Date.now() + Number(document.getElementById("auctionDuration").value) * 60 * 1000
+  : null,
+auctionExtended: false,
+startingPrice: document.getElementById("type").value === "Auction"
+  ? Number(document.getElementById("price").value)
+  : null,
+highestBid: document.getElementById("type").value === "Auction"
+  ? Number(document.getElementById("price").value)
+  : null,
+bidCount: 0,
+  ? Number(document.getElementById("auctionDuration").value)
+  : null,
     category: document.getElementById("newCategory").value,
     country: document.getElementById("newCountry").value,
     city: document.getElementById("city").value.trim(),
