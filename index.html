@@ -434,7 +434,8 @@ let products = [];
   const country = document.getElementById("country").value;
   const category = document.getElementById("category").value;
 
-  const filtered = demoProducts.filter(function(product) {
+const allProducts = demoProducts.concat(products);
+const filtered = allProducts.filter(function(product) {
     return (
       (currentMode === "All" || product.type === currentMode) &&
       (country === "All" || product.country === country) &&
@@ -461,6 +462,34 @@ let products = [];
 
   empty.classList.toggle("hidden", filtered.length > 0);
 }
+ document.getElementById("listingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const product = {
+    name: document.getElementById("name").value.trim(),
+    type: document.getElementById("type").value,
+    category: document.getElementById("newCategory").value,
+    country: document.getElementById("newCountry").value,
+    city: document.getElementById("city").value.trim(),
+    price: Number(document.getElementById("price").value),
+    currency: document.getElementById("currency").value,
+    description: document.getElementById("description").value.trim(),
+    icon: "📦"
+  };
+
+  products.push(product);
+  renderProducts();
+
+  document.getElementById("formMessage").textContent =
+    "Product preview added successfully!";
+
+  this.reset();
+  setCurrency();
+
+  document.getElementById("marketplace").scrollIntoView({
+    behavior: "smooth"
+  });
+});
  window.renderProducts = renderProducts;
 renderProducts();
  </script>
