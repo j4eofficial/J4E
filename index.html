@@ -361,6 +361,108 @@ window.showSignup = function() {
 window.closeAuth = function() {
   document.getElementById("authForms").style.display = "none";
 };
+ window.setCurrency = function() {
+  const country = document.getElementById("newCountry").value;
+  const currency = document.getElementById("currency");
+
+  if (country === "Pakistan") {
+    currency.value = "PKR";
+  } else if (country === "Saudi Arabia") {
+    currency.value = "SAR";
+  } else if (country === "UAE") {
+    currency.value = "AED";
+     }
+};
+ window.setMode = function(mode, element) {
+  currentMode = mode;
+
+  document.querySelectorAll(".mode").forEach(function(item) {
+    item.classList.remove("active");
+  });
+
+  if (element) {
+    element.classList.add("active");
+  }
+
+  renderProducts();
+};
+ let currentMode = "All";
+let products = [];
+ function renderProducts() {
+  const productList = document.getElementById("productList");
+  const empty = document.getElementById("empty");
+
+  productList.innerHTML = "";
+
+  const demoProducts = [
+    {
+      name: "iPhone 14 Pro",
+      type: "Auction",
+      category: "Mobile Phones",
+      country: "Pakistan",
+      city: "Multan",
+      currency: "PKR",
+      price: 150000,
+      description: "Used phone in good condition.",
+      icon: "📱"
+    },
+    {
+      name: "Laptop Core i7",
+      type: "Fixed Price",
+      category: "Electronics",
+      country: "Saudi Arabia",
+      city: "Riyadh",
+      currency: "SAR",
+      price: 1800,
+      description: "Laptop in good working condition.",
+      icon: "💻"
+    },
+    {
+      name: "Samsung Smartphone",
+      type: "Exchange",
+      category: "Mobile Phones",
+      country: "UAE",
+      city: "Dubai",
+      currency: "AED",
+      price: 0,
+      description: "Interested in exchanging for another smartphone.",
+      icon: "📱"
+    }
+  ];
+
+  const search = document.getElementById("search").value.toLowerCase();
+  const country = document.getElementById("country").value;
+  const category = document.getElementById("category").value;
+
+  const filtered = demoProducts.filter(function(product) {
+    return (
+      (currentMode === "All" || product.type === currentMode) &&
+      (country === "All" || product.country === country) &&
+      (category === "All" || product.category === category) &&
+      product.name.toLowerCase().includes(search)
+    );
+  });
+
+  filtered.forEach(function(product) {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    card.innerHTML = `
+      <div class="photo">${product.icon}</div>
+      <span class="badge">${product.type}</span>
+      <h3>${product.name}</h3>
+      <p>${product.description}</p>
+      <div class="price">${product.price ? product.price + " " + product.currency : "Exchange"}</div>
+      <div class="meta">${product.city}, ${product.country}</div>
+    `;
+
+    productList.appendChild(card);
+  });
+
+  empty.classList.toggle("hidden", filtered.length > 0);
+}
+ window.renderProducts = renderProducts;
+renderProducts();
  </script>
 </body>
 </html>
