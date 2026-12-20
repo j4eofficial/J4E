@@ -238,6 +238,11 @@ signOut,
 onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+ import {
+  collection,
+  addDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBNbsAAntbM5Mf7SFUrDV2voMAdgp6YOVc",
@@ -320,6 +325,15 @@ document.getElementById("marketplace").scrollIntoView({
   }
 };
 const db = getFirestore(firebaseApp);
+ async function saveProductToFirestore(product) {
+  try {
+    await addDoc(collection(db, "products"), product);
+    alert("Product saved successfully!");
+  } catch (error) {
+    console.error("Firestore error:", error);
+    alert("Product save failed: " + error.message);
+  }
+}
 const demoProducts=[
  {id:1,name:"iPhone 14 Pro",type:"Auction",category:"Mobile Phones",country:"Pakistan",city:"Multan",currency:"PKR",price:150000,description:"Used phone in good condition. Demo listing.",icon:"📱",bids:2},
  {id:2,name:"Laptop - Core i7",type:"Fixed Price",category:"Electronics",country:"Saudi Arabia",city:"Riyadh",currency:"SAR",price:1800,description:"Laptop in good working condition. Demo listing.",icon:"💻"},
@@ -403,10 +417,11 @@ document.getElementById("type").addEventListener("change",function(){
   this.value==="Exchange"?"Estimated Value (optional)":"Fixed Price *";
  document.getElementById("price").required=this.value!=="Exchange";
 });
-document.getElementById("listingForm").addEventListener("submit",function(e){
+document.getElementById("listingForm").addEventListener("submit",async function(e){
  e.preventDefault();
  const type=document.getElementById("type").value;
  const item={
+  
   id:Date.now(),
   name:document.getElementById("name").value.trim(),
   type,
@@ -420,6 +435,7 @@ document.getElementById("listingForm").addEventListener("submit",function(e){
        document.getElementById("newCategory").value==="Electronics"?"💻":
        document.getElementById("newCategory").value==="Vehicles"?"🚗":"📦"
  };
+ await saveProductToFirestore(item);
  products.unshift(item);
  saveProducts();
  this.reset();
