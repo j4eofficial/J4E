@@ -187,8 +187,8 @@ footer p{color:#cbd5e1;font-size:13px}
      <input id="city" required placeholder="Your city">
     </div>
     <div>
-     <label id="priceLabel">Price *</label>
-     <input id="price" type="number" min="1" required placeholder="Enter amount">
+     <label id="priceLabel">Price</label>
+    <input id="price" type="number" min="1" placeholder="Enter amount">
     </div>
     <div>
      <label>Currency</label>
@@ -462,6 +462,18 @@ const filtered = allProducts.filter(function(product) {
 
   empty.classList.toggle("hidden", filtered.length > 0);
 }
+ const typeField = document.getElementById("type");
+const priceField = document.getElementById("price");
+const priceLabel = document.getElementById("priceLabel");
+
+function updatePriceRequirement() {
+  const required = typeField.value !== "Exchange";
+  priceField.required = required;
+  priceLabel.textContent = required ? "Price *" : "Price (Optional)";
+}
+
+typeField.addEventListener("change", updatePriceRequirement);
+updatePriceRequirement();
  document.getElementById("listingForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -471,7 +483,7 @@ const filtered = allProducts.filter(function(product) {
     category: document.getElementById("newCategory").value,
     country: document.getElementById("newCountry").value,
     city: document.getElementById("city").value.trim(),
-    price: Number(document.getElementById("price").value),
+price: document.getElementById("type").value === "Exchange" ? 0 : Number(document.getElementById("price").value),
     currency: document.getElementById("currency").value,
     description: document.getElementById("description").value.trim(),
     icon: "📦"
