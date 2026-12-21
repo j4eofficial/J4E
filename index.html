@@ -481,6 +481,10 @@ const filtered = allProducts.filter(function(product) {
     <p>Total Bids: ${product.bidCount}</p>
 <p>Auction Duration: ${Number(product.auctionDuration) >= 1440 ? "24 Hours" : Number(product.auctionDuration) >= 60 ? (Number(product.auctionDuration) / 60) + " Hours" : Number(product.auctionDuration) + " Minutes"}</p>
    <p>Time Remaining: <span class="auction-timer" data-end="${product.auctionEndTime}">Loading...</span></p>
+   <div class="bid-section">
+  <input class="bid-amount" type="number" min="1" placeholder="Enter your bid">
+  <button type="button" class="place-bid">Place Bid</button>
+</div>
   </div>
 ` : ""}
     `;
