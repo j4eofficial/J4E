@@ -536,33 +536,36 @@ typeField.addEventListener("change", updatePriceRequirement);
 updatePriceRequirement();
  document.getElementById("listingForm").addEventListener("submit", function(event) {
   event.preventDefault();
+const listingType = document.getElementById("type").value;
+const selectedDuration = Number(document.getElementById("auctionDuration").value);
+const startingPrice = Number(document.getElementById("price").value);
 
-  const product = {
-    name: document.getElementById("name").value.trim(),
-    type: document.getElementById("type").value,
-auctionDuration: document.getElementById("type").value === "Auction"
- auctionEndTime: document.getElementById("type").value === "Auction"
-  ? Date.now() + Number(document.getElementById("auctionDuration").value) * 60 * 1000
-  : null,
-auctionExtended: false,
-startingPrice: document.getElementById("type").value === "Auction"
-  ? Number(document.getElementById("price").value)
-  : null,
-highestBid: document.getElementById("type").value === "Auction"
-  ? Number(document.getElementById("price").value)
-  : null,
-bidCount: 0,
-  ? Number(document.getElementById("auctionDuration").value)
-  : null,
-    category: document.getElementById("newCategory").value,
-    country: document.getElementById("newCountry").value,
-    city: document.getElementById("city").value.trim(),
-price: document.getElementById("type").value === "Exchange" ? 0 : Number(document.getElementById("price").value),
-    currency: document.getElementById("currency").value,
-    description: document.getElementById("description").value.trim(),
-    icon: "📦"
-  };
+const product = {
+  name: document.getElementById("name").value.trim(),
+  type: listingType,
 
+  auctionDuration: listingType === "Auction" ? selectedDuration : null,
+
+  auctionEndTime: listingType === "Auction"
+    ? Date.now() + selectedDuration * 60 * 1000
+    : null,
+
+  auctionExtended: false,
+
+  startingPrice: listingType === "Auction" ? startingPrice : null,
+  highestBid: listingType === "Auction" ? startingPrice : null,
+  bidCount: 0,
+
+  category: document.getElementById("newCategory").value,
+  country: document.getElementById("newCountry").value,
+  city: document.getElementById("city").value.trim(),
+
+  price: listingType === "Exchange" ? 0 : startingPrice,
+
+  currency: document.getElementById("currency").value,
+  description: document.getElementById("description").value.trim(),
+  icon: "📦"
+};
   products.push(product);
   renderProducts();
 
