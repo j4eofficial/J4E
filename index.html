@@ -490,6 +490,29 @@ const filtered = allProducts.filter(function(product) {
     `;
 
     productList.appendChild(card);
+   if (product.type === "Auction") {
+  const bidInput = card.querySelector(".bid-amount");
+  const bidButton = card.querySelector(".place-bid");
+
+  bidButton.addEventListener("click", function () {
+    const bidAmount = Number(bidInput.value);
+
+    if (Date.now() >= Number(product.auctionEndTime)) {
+      alert("Auction has ended!");
+      return;
+    }
+
+    if (!Number.isFinite(bidAmount) || bidAmount <= Number(product.highestBid)) {
+      alert("Your bid must be higher than the current highest bid!");
+      return;
+    }
+
+    product.highestBid = bidAmount;
+    product.bidCount = Number(product.bidCount || 0) + 1;
+
+    renderProducts();
+  });
+}
    const timer = card.querySelector(".auction-timer");
 
 if (timer) {
