@@ -103,27 +103,130 @@ footer p{color:#cbd5e1;font-size:13px}
 <section class="hero" id="home">
  <h1>Find Professionals. Get Work Done.</h1>
 <p>Connect with trusted professionals and customers<br>across Pakistan, Saudi Arabia and UAE.</p>
- <a class="btn" href="#marketplace">Explore Marketplace</a>
+<a class="btn" href="#professionals">Find Professionals</a>
 </section>
-
-<section class="container">
+<section class="container" id="professionals">
  <div class="heading">
-  <h2>Choose Your Marketplace</h2>
-  <p>Three ways to trade on J4E.</p>
+  <h2>Find Professional Services</h2>
+  <p>Choose the professional service you need.</p>
  </div>
- <div class="modes">
-  <div class="mode active" onclick="setMode('All',this)">
-   <div class="emoji">🌐</div><h3>All Products</h3><p>Explore every listing</p>
+<div class="modes">
+  <div class="mode">
+   <div class="emoji">🔧</div>
+   <h3>Plumber</h3>
+   <p>Plumbing and repair services</p>
   </div>
-  <div class="mode" onclick="setMode('Auction',this)">
-   <div class="emoji">🔨</div><h3>Auction & Bidding</h3><p>Place bids on products</p>
+
+  <div class="mode">
+   <div class="emoji">⚡</div>
+   <h3>Electrician</h3>
+   <p>Electrical installation and repair</p>
   </div>
-  <div class="mode" onclick="setMode('Fixed Price',this)">
-   <div class="emoji">🛒</div><h3>Buy & Sell</h3><p>Products at fixed prices</p>
+
+  <div class="mode">
+   <div class="emoji">❄️</div>
+   <h3>AC Technician</h3>
+   <p>AC maintenance and repair</p>
   </div>
-  <div class="mode" onclick="setMode('Exchange',this)">
-   <div class="emoji">🔄</div><h3>Product Exchange</h3><p>Offer a product in return</p>
+
+  <div class="mode">
+   <div class="emoji">🪚</div>
+   <h3>Carpenter</h3>
+   <p>Woodwork and furniture services</p>
   </div>
+
+  <div class="mode">
+   <div class="emoji">🎨</div>
+   <h3>Painter</h3>
+   <p>Painting and decoration</p>
+  </div>
+
+  <div class="mode">
+   <div class="emoji">🧹</div>
+   <h3>Cleaner</h3>
+   <p>Home and office cleaning</p>
+  </div>
+
+  <div class="mode">
+   <div class="emoji">🏗️</div>
+   <h3>Engineer</h3>
+   <p>Professional engineering services</p>
+  </div>
+
+  <div class="mode">
+   <div class="emoji">💻</div>
+   <h3>Designer & IT</h3>
+   <p>Design and technology services</p>
+  </div>
+</div>
+</section>
+ <section class="container" id="post-job">
+ <div class="panel">
+  <div class="heading">
+   <h2>Post a Job</h2>
+   <p>Describe your work and receive offers from professionals.</p>
+  </div>
+
+  <form id="jobForm">
+   <div class="formgrid">
+
+    <div class="full">
+     <label>Job Title *</label>
+    <input type="text" id="jobTitle" placeholder="e.g. Need an Electrician" required>
+    </div>
+
+    <div>
+    <label>Service Category *</label>
+<select id="jobCategory" required>
+      <option value="">Select Category</option>
+      <option>Plumber</option>
+      <option>Electrician</option>
+      <option>AC Technician</option>
+      <option>Carpenter</option>
+      <option>Painter</option>
+      <option>Cleaner</option>
+      <option>Engineer</option>
+      <option>Designer & IT</option>
+     </select>
+    </div>
+
+    <div>
+  <label>Country *</label>
+<select id="jobCountry" required>
+      <option>Pakistan</option>
+      <option>Saudi Arabia</option>
+      <option>UAE</option>
+     </select>
+    </div>
+
+    <div>
+     <label>City *</label>
+    <input type="text" id="jobCity" placeholder="Enter your city" required>
+    </div>
+
+    <div>
+    <label>Budget Type *</label>
+<select id="budgetType" required>
+  <option value="Fixed Budget">Fixed Budget</option>
+  <option value="Open to Offers">Open to Offers</option>
+</select>
+</div>
+    <div id="jobBudgetBox">
+  <label>Budget Amount</label>
+  <input type="number" id="jobBudget" min="1" placeholder="Enter your budget">
+</div>
+
+    <div class="full">
+     <label>Job Description *</label>
+   <textarea id="jobDescription" rows="4" placeholder="Describe the work you need..." required></textarea>
+    </div>
+
+    <div class="full">
+     <button type="submit">Post Job</button>
+    </div>
+
+   </div>
+  </form>
  </div>
 </section>
 
@@ -338,6 +441,19 @@ document.getElementById("marketplace").scrollIntoView({
   }
 };
 const db = getFirestore(firebaseApp);
+ const budgetTypeField = document.getElementById("budgetType");
+const jobBudgetBox = document.getElementById("jobBudgetBox");
+const jobBudgetField = document.getElementById("jobBudget");
+
+function updateJobBudgetVisibility() {
+  const isFixed = budgetTypeField.value === "Fixed Budget";
+
+  jobBudgetBox.style.display = isFixed ? "block" : "none";
+  jobBudgetField.required = isFixed;
+}
+
+budgetTypeField.addEventListener("change", updateJobBudgetVisibility);
+updateJobBudgetVisibility();
 async function saveProductToFirestore(product) {
   try {
     if (!auth.currentUser) {
@@ -359,7 +475,77 @@ async function saveProductToFirestore(product) {
     return false;
   }
 }
- window.showLogin = function() {
+    product.createdBy = auth.currentUser.uid;
+    product.status = "active";
+
+    await addDoc(collection(db, "products"), product);
+
+    alert("Product saved successfully!");
+    return true;
+
+  } catch (error) {
+    console.error("Firestore error:", error);
+    alert("Product save failed: " + error.message);
+  } catch (error) {
+    console.error("Firestore error:", error);
+    alert("Product save failed: " + error.message);
+    return false;
+  }
+}
+
+async function saveJobToFirestore(job) {
+  try {
+    if (!auth.currentUser) {
+      alert("Please login before posting a job.");
+      return false;
+    }
+
+    job.createdBy = auth.currentUser.uid;
+    job.status = "open";
+    job.createdAt = Date.now();
+
+    await addDoc(collection(db, "jobs"), job);
+
+    alert("Job posted successfully!");
+    return true;
+
+  } catch (error) {
+    console.error("Job save error:", error);
+    alert("Job posting failed: " + error.message);
+    return false;
+  }
+}
+document.getElementById("jobForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!auth.currentUser) {
+    alert("Please login before posting a job.");
+    window.showLogin();
+    return;
+  }
+
+  const budgetType = document.getElementById("budgetType").value;
+
+  const job = {
+    title: document.getElementById("jobTitle").value.trim(),
+    category: document.getElementById("jobCategory").value,
+    country: document.getElementById("jobCountry").value,
+    city: document.getElementById("jobCity").value.trim(),
+    budgetType: budgetType,
+    budget: budgetType === "Fixed Budget"
+      ? Number(document.getElementById("jobBudget").value)
+      : null,
+    description: document.getElementById("jobDescription").value.trim()
+  };
+
+  const saved = await saveJobToFirestore(job);
+
+  if (saved) {
+    this.reset();
+    updateJobBudgetVisibility();
+  }
+});
+window.showLogin = function() {
   document.getElementById("authForms").style.display = "block";
   document.getElementById("loginForm").style.display = "block";
   document.getElementById("signupForm").style.display = "none";
