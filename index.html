@@ -479,7 +479,7 @@ const filtered = allProducts.filter(function(product) {
     <p>Starting Price: ${product.startingPrice} ${product.currency}</p>
     <p>Highest Bid: ${product.highestBid} ${product.currency}</p>
     <p>Total Bids: ${product.bidCount}</p>
-   <p>Auction Duration: ${product.auctionDuration >= 1440 ? "24 Hours" : product.auctionDuration >= 60 ? (product.auctionDuration / 60) + " Hours" : product.auctionDuration + " Minutes"}</p>
+<p>Auction Duration: ${Number(product.auctionDuration) >= 1440 ? "24 Hours" : Number(product.auctionDuration) >= 60 ? (Number(product.auctionDuration) / 60) + " Hours" : Number(product.auctionDuration) + " Minutes"}</p>
    <p>Time Remaining: <span class="auction-timer" data-end="${product.auctionEndTime}">Loading...</span></p>
   </div>
 ` : ""}
