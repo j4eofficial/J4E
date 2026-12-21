@@ -491,6 +491,10 @@ const filtered = allProducts.filter(function(product) {
 if (timer) {
   function updateAuctionTimer() {
     const endTime = Number(timer.dataset.end);
+   if (!Number.isFinite(endTime)) {
+  timer.textContent = "Timer Error";
+  return;
+}
     const remaining = endTime - Date.now();
 
     if (remaining <= 0) {
