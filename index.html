@@ -578,35 +578,87 @@ async function saveJobToFirestore(job) {
 
     const snapshot = await getDocs(q);
 
+    container.innerHTML = "<h2>Available Professionals</h2>";
+
     if (snapshot.empty) {
-      container.innerHTML = `
-        <h2>Available Professionals</h2>
-        <p>No approved professionals available yet.</p>
-      `;
+      container.innerHTML +=
+        "<p>No approved professionals available yet.</p>";
       return;
     }
 
-    let html = "<h2>Available Professionals</h2>";
+    snapshot.forEach((professionalDoc) => {
+      const pro = professionalDoc.data();
 
-    snapshot.forEach((doc) => {
-      const pro = doc.data();
+      const card = document.createElement("div");
+      card.className = "mode";
 
-      html += `
-        <div class="mode">
-          <h3>${pro.name}</h3>
-          <p>${pro.category}</p>
-          <p>${pro.city}, ${pro.country}</p>
-          <p>Experience: ${pro.experience} years</p>
-          <p>${pro.details}</p>
-        </div>
-      `;
+      const name = document.createElement("h3");
+      name.textContent = pro.name;
+
+      const category = document.createElement("p");
+      category.textContent = pro.category;
+
+      const location = document.createElement("p");
+      location.textContent = pro.city + ", " + pro.country;
+
+      const experience = document.createElement("p");
+      experience.textContent =
+        "Experience: " + pro.experience + " years";
+
+      const details = document.createElement("p");
+      details.textContent = pro.details;
+
+      const messageButton = document.createElement("button");
+      messageButton.textContent = "Send Message";
+
+      messageButton.onclick = async function() {
+        if (!auth.currentUser) {
+          alert("Please login before sending a message.");
+          window.showLogin();
+          return;
+        }
+
+        if (pro.createdBy === auth.currentUser.uid) {
+          alert("You cannot message your own profile.");
+          return;
+        }
+
+        const messageText = prompt("Write your message:");
+
+        if (!messageText || !messageText.trim()) {
+          return;
+        }
+
+        try {
+          await addDoc(collection(db, "messages"), {
+            senderId: auth.currentUser.uid,
+            receiverId: pro.createdBy,
+            text: messageText.trim(),
+            createdAt: Date.now()
+          });
+
+          alert("Message sent successfully!");
+
+        } catch (error) {
+          console.error("Message error:", error);
+          alert("Message failed: " + error.message);
+        }
+      };
+
+      card.appendChild(name);
+      card.appendChild(category);
+      card.appendChild(location);
+      card.appendChild(experience);
+      card.appendChild(details);
+      card.appendChild(messageButton);
+
+      container.appendChild(card);
     });
-
-    container.innerHTML = html;
 
   } catch (error) {
     console.error("Loading professionals error:", error);
-    container.innerHTML = "<p>Unable to load professionals.</p>";
+    container.innerHTML =
+      "<p>Unable to load professionals.</p>";
   }
 }
 
