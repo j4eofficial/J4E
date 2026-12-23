@@ -159,6 +159,10 @@ footer p{color:#cbd5e1;font-size:13px}
    <p>Design and technology services</p>
   </div>
 </div>
+ <div id="approvedProfessionals">
+  <h2>Available Professionals</h2>
+  <p>Loading professionals...</p>
+</div>
 </section>
  <section class="container" id="post-job">
  <div class="panel">
@@ -395,11 +399,13 @@ updateProfile,
 signOut,
 onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
- import {
+import {
+  getFirestore,
   collection,
   addDoc,
-  getDocs
+  getDocs,
+  query,
+  where
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -561,6 +567,50 @@ async function saveJobToFirestore(job) {
     return false;
   }
 }
+ async function loadApprovedProfessionals() {
+  const container = document.getElementById("approvedProfessionals");
+
+  try {
+    const q = query(
+      collection(db, "professionals"),
+      where("status", "==", "approved")
+    );
+
+    const snapshot = await getDocs(q);
+
+    if (snapshot.empty) {
+      container.innerHTML = `
+        <h2>Available Professionals</h2>
+        <p>No approved professionals available yet.</p>
+      `;
+      return;
+    }
+
+    let html = "<h2>Available Professionals</h2>";
+
+    snapshot.forEach((doc) => {
+      const pro = doc.data();
+
+      html += `
+        <div class="mode">
+          <h3>${pro.name}</h3>
+          <p>${pro.category}</p>
+          <p>${pro.city}, ${pro.country}</p>
+          <p>Experience: ${pro.experience} years</p>
+          <p>${pro.details}</p>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+
+  } catch (error) {
+    console.error("Loading professionals error:", error);
+    container.innerHTML = "<p>Unable to load professionals.</p>";
+  }
+}
+
+loadApprovedProfessionals();
 document.getElementById("jobForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
