@@ -323,7 +323,49 @@ footer p{color:#cbd5e1;font-size:13px}
   <p id="formMessage" class="meta"></p>
  </div>
 </section>
+<section class="container" id="join">
+  <div class="heading">
+    <h2>Join as a Professional</h2>
+    <p>Register your professional profile on J4E.</p>
+  </div>
 
+  <form id="professionalForm">
+    <label>Full Name *</label>
+    <input type="text" id="proName" required>
+
+    <label>Professional Category *</label>
+    <select id="proCategory" required>
+      <option value="">Select Category</option>
+      <option>Plumber</option>
+      <option>Electrician</option>
+      <option>AC Technician</option>
+      <option>Carpenter</option>
+      <option>Painter</option>
+      <option>Cleaner</option>
+      <option>Engineer</option>
+      <option>Designer & IT</option>
+    </select>
+
+    <label>Country *</label>
+    <select id="proCountry" required>
+      <option value="">Select Country</option>
+      <option>Pakistan</option>
+      <option>Saudi Arabia</option>
+      <option>UAE</option>
+    </select>
+
+    <label>City *</label>
+    <input type="text" id="proCity" required>
+
+    <label>Experience (Years) *</label>
+    <input type="number" id="proExperience" min="0" required>
+
+    <label>Skills / Work Details *</label>
+    <textarea id="proDetails" required></textarea>
+
+    <button type="submit">Register as Professional</button>
+  </form>
+</section>
 <section class="container" id="how">
  <div class="heading">
   <h2>How J4E Works</h2>
@@ -475,24 +517,6 @@ async function saveProductToFirestore(product) {
     return false;
   }
 }
-    product.createdBy = auth.currentUser.uid;
-    product.status = "active";
-
-    await addDoc(collection(db, "products"), product);
-
-    alert("Product saved successfully!");
-    return true;
-
-  } catch (error) {
-    console.error("Firestore error:", error);
-    alert("Product save failed: " + error.message);
-  } catch (error) {
-    console.error("Firestore error:", error);
-    alert("Product save failed: " + error.message);
-    return false;
-  }
-}
-
 async function saveJobToFirestore(job) {
   try {
     if (!auth.currentUser) {
@@ -510,8 +534,30 @@ async function saveJobToFirestore(job) {
     return true;
 
   } catch (error) {
-    console.error("Job save error:", error);
+    console.error("Firestore error:", error);
     alert("Job posting failed: " + error.message);
+    return false;
+  }
+}
+ async function saveProfessionalToFirestore(professional) {
+  try {
+    if (!auth.currentUser) {
+      alert("Please login before registering.");
+      return false;
+    }
+
+    professional.createdBy = auth.currentUser.uid;
+    professional.status = "pending";
+    professional.createdAt = Date.now();
+
+    await addDoc(collection(db, "professionals"), professional);
+
+    alert("Professional registration submitted successfully!");
+    return true;
+
+  } catch (error) {
+    console.error("Professional registration error:", error);
+    alert("Registration failed: " + error.message);
     return false;
   }
 }
@@ -556,7 +602,30 @@ window.showSignup = function() {
   document.getElementById("loginForm").style.display = "none";
   document.getElementById("signupForm").style.display = "block";
 };
+document.getElementById("professionalForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
 
+  if (!auth.currentUser) {
+    alert("Please login before registering.");
+    window.showLogin();
+    return;
+  }
+
+  const professional = {
+    name: document.getElementById("proName").value.trim(),
+    category: document.getElementById("proCategory").value,
+    country: document.getElementById("proCountry").value,
+    city: document.getElementById("proCity").value.trim(),
+    experience: Number(document.getElementById("proExperience").value),
+    details: document.getElementById("proDetails").value.trim()
+  };
+
+  const saved = await saveProfessionalToFirestore(professional);
+
+  if (saved) {
+    this.reset();
+  }
+});
 window.closeAuth = function() {
   document.getElementById("authForms").style.display = "none";
 };
