@@ -233,7 +233,18 @@ footer p{color:#cbd5e1;font-size:13px}
   </form>
  </div>
 </section>
+<section class="container" id="available-jobs">
+  <div class="panel">
+    <div class="heading">
+      <h2>Available Jobs</h2>
+      <p>Browse jobs posted by customers.</p>
+    </div>
 
+    <div id="approvedJobs">
+      <p>Loading jobs...</p>
+    </div>
+  </div>
+</section>
 <section class="container" id="marketplace">
  <div class="heading">
   <h2>Explore Products</h2>
@@ -663,6 +674,64 @@ async function saveJobToFirestore(job) {
 }
 
 loadApprovedProfessionals();
+ async function loadApprovedJobs() {
+  const container = document.getElementById("approvedJobs");
+
+  try {
+    const q = query(
+      collection(db, "jobs"),
+      where("status", "==", "open")
+    );
+
+    const snapshot = await getDocs(q);
+
+    container.innerHTML = "";
+
+    if (snapshot.empty) {
+      container.innerHTML = "<p>No jobs available yet.</p>";
+      return;
+    }
+
+    snapshot.forEach((jobDoc) => {
+      const job = jobDoc.data();
+
+      const card = document.createElement("div");
+      card.className = "mode";
+
+      const title = document.createElement("h3");
+      title.textContent = job.title;
+
+      const category = document.createElement("p");
+      category.textContent = job.category;
+
+      const location = document.createElement("p");
+      location.textContent = job.city + ", " + job.country;
+
+      const budget = document.createElement("p");
+      budget.textContent =
+        job.budgetType === "Fixed Budget" && job.budget
+          ? "Budget: " + job.budget
+          : "Open to Offers";
+
+      const description = document.createElement("p");
+      description.textContent = job.description;
+
+      card.appendChild(title);
+      card.appendChild(category);
+      card.appendChild(location);
+      card.appendChild(budget);
+      card.appendChild(description);
+
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Loading jobs error:", error);
+    container.innerHTML = "<p>Unable to load jobs.</p>";
+  }
+}
+
+loadApprovedJobs();
 document.getElementById("jobForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
