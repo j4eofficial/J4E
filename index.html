@@ -842,14 +842,14 @@ loadApprovedJobs();
       jobCard.style.borderRadius = "10px";
 
       const heading = document.createElement("h3");
-      heading.textContent = job.jobTitle || "Job";
+  heading.textContent = job.title || "Job";
       jobCard.appendChild(heading);
 
-    const details = document.createElement("p");
+const details = document.createElement("p");
 details.textContent =
-  "Category: " + (job.jobCategory || "Not specified") +
-  " | City: " + (job.jobCity || "Not specified") +
-  " | Country: " + (job.jobCountry || "Not specified");
+  "Category: " + (job.category || "Not specified") +
+  " | City: " + (job.city || "Not specified") +
+  " | Country: " + (job.country || "Not specified");
 
 jobCard.appendChild(details);
 
