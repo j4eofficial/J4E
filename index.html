@@ -805,7 +805,7 @@ loadApprovedJobs();
     container.innerHTML = "<p>Login to view your jobs and offers.</p>";
     return;
   }
-
+console.log("Logged-in UID:", auth.currentUser.uid);
   container.innerHTML = "<p>Loading your jobs...</p>";
 
   try {
@@ -924,12 +924,12 @@ window.showSignup = function() {
 };
 document.getElementById("professionalForm").addEventListener("submit", async function(event) {
   event.preventDefault();
+if (!auth.currentUser) {
+  alert("Please login before registering.");
+  window.showLogin();
+  return;
+}
 
-  if (!auth.currentUser) {
-    alert("Please login before registering.");
-    window.showLogin();
-    return;
-  }
 
   const professional = {
     name: document.getElementById("proName").value.trim(),
