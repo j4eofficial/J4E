@@ -674,7 +674,8 @@ async function saveJobToFirestore(job) {
 }
 
 loadApprovedProfessionals();
- async function loadApprovedJobs() {
+
+async function loadApprovedJobs() {
   const container = document.getElementById("approvedJobs");
 
   try {
@@ -716,11 +717,59 @@ loadApprovedProfessionals();
       const description = document.createElement("p");
       description.textContent = job.description;
 
+      const offerButton = document.createElement("button");
+      offerButton.textContent = "Submit Offer";
+
+      offerButton.onclick = async function() {
+        if (!auth.currentUser) {
+          alert("Please login before submitting an offer.");
+          window.showLogin();
+          return;
+        }
+
+        if (job.createdBy === auth.currentUser.uid) {
+          alert("You cannot submit an offer on your own job.");
+          return;
+        }
+
+        const amount = Number(prompt("Enter your offer amount:"));
+
+        if (!Number.isFinite(amount) || amount <= 0) {
+          alert("Please enter a valid offer amount.");
+          return;
+        }
+
+        const message = prompt("Write a message to the customer:");
+
+        if (!message || !message.trim()) {
+          alert("Please enter your message.");
+          return;
+        }
+
+        try {
+          await addDoc(collection(db, "offers"), {
+            jobId: jobDoc.id,
+            professionalId: auth.currentUser.uid,
+            customerId: job.createdBy,
+            amount: amount,
+            message: message.trim(),
+            createdAt: Date.now()
+          });
+
+          alert("Offer submitted successfully!");
+
+        } catch (error) {
+          console.error("Offer error:", error);
+          alert("Offer failed: " + error.message);
+        }
+      };
+
       card.appendChild(title);
       card.appendChild(category);
       card.appendChild(location);
       card.appendChild(budget);
       card.appendChild(description);
+      card.appendChild(offerButton);
 
       container.appendChild(card);
     });
@@ -732,6 +781,7 @@ loadApprovedProfessionals();
 }
 
 loadApprovedJobs();
+
 document.getElementById("jobForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
