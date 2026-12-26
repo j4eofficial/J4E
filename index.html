@@ -245,6 +245,20 @@ footer p{color:#cbd5e1;font-size:13px}
     </div>
   </div>
 </section>
+ 
+<section class="container" id="my-jobs">
+  <div class="panel">
+    <div class="heading">
+      <h2>My Jobs & Offers</h2>
+      <p>View your posted jobs and professional offers.</p>
+    </div>
+
+    <div id="myJobsList">
+      <p>Login to view your jobs and offers.</p>
+    </div>
+  </div>
+</section>
+
 <section class="container" id="marketplace">
  <div class="heading">
   <h2>Explore Products</h2>
@@ -435,6 +449,7 @@ const auth = getAuth(firebaseApp);
   section.innerHTML = "";
 
   if (user) {
+   loadMyJobs();
     const welcome = document.createElement("span");
     welcome.textContent = "Welcome, " + (user.displayName || user.email);
     welcome.style.color = "white";
@@ -445,6 +460,8 @@ const auth = getAuth(firebaseApp);
     logoutBtn.onclick = () => signOut(auth);
     section.appendChild(logoutBtn);
   } else {
+   document.getElementById("myJobsList").innerHTML =
+  "<p>Login to view your jobs and offers.</p>";
     const loginBtn = document.createElement("button");
     loginBtn.textContent = "Login";
  loginBtn.onclick = () => window.showLogin();
@@ -781,6 +798,87 @@ async function loadApprovedJobs() {
 }
 
 loadApprovedJobs();
+ async function loadMyJobs() {
+  const container = document.getElementById("myJobsList");
+
+  if (!auth.currentUser) {
+    container.innerHTML = "<p>Login to view your jobs and offers.</p>";
+    return;
+  }
+
+  container.innerHTML = "<p>Loading your jobs...</p>";
+
+  try {
+    const jobsQuery = query(
+      collection(db, "jobs"),
+      where("createdBy", "==", auth.currentUser.uid),
+      where("status", "==", "open")
+    );
+
+    const jobsSnapshot = await getDocs(jobsQuery);
+
+    if (jobsSnapshot.empty) {
+      container.innerHTML = "<p>You have not posted any jobs yet.</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    for (const jobDoc of jobsSnapshot.docs) {
+      const job = jobDoc.data();
+
+      const offersQuery = query(
+        collection(db, "offers"),
+        where("jobId", "==", jobDoc.id),
+        where("customerId", "==", auth.currentUser.uid)
+      );
+
+      const offersSnapshot = await getDocs(offersQuery);
+
+      const jobCard = document.createElement("div");
+      jobCard.style.padding = "15px";
+      jobCard.style.marginBottom = "15px";
+      jobCard.style.border = "1px solid #ccc";
+      jobCard.style.borderRadius = "10px";
+
+      const heading = document.createElement("h3");
+      heading.textContent = job.jobTitle || "Job";
+      jobCard.appendChild(heading);
+
+      const details = document.createElement("p");
+      details.textContent =
+        (job.jobCategory || "") + " | " +
+        (job.jobCity || "") + ", " +
+        (job.jobCountry || "");
+      jobCard.appendChild(details);
+
+      const offersHeading = document.createElement("h4");
+      offersHeading.textContent =
+        "Offers Received: " + offersSnapshot.size;
+      jobCard.appendChild(offersHeading);
+
+      if (offersSnapshot.empty) {
+        const noOffers = document.createElement("p");
+        noOffers.textContent = "No offers received yet.";
+        jobCard.appendChild(noOffers);
+      } else {
+        offersSnapshot.forEach((offerDoc) => {
+          const offer = offerDoc.data();
+          const offerText = document.createElement("p");
+          offerText.textContent =
+            "Amount: " + offer.amount +
+            " | Message: " + offer.message;
+          jobCard.appendChild(offerText);
+        });
+      }
+
+      container.appendChild(jobCard);
+    }
+  } catch (error) {
+    console.error("My Jobs Error:", error);
+    container.textContent = "Unable to load your jobs. Please try again.";
+  }
+}
 
 document.getElementById("jobForm").addEventListener("submit", async function(event) {
   event.preventDefault();
