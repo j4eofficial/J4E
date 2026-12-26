@@ -845,12 +845,13 @@ loadApprovedJobs();
       heading.textContent = job.jobTitle || "Job";
       jobCard.appendChild(heading);
 
-      const details = document.createElement("p");
-      details.textContent =
-        (job.jobCategory || "") + " | " +
-        (job.jobCity || "") + ", " +
-        (job.jobCountry || "");
-      jobCard.appendChild(details);
+    const details = document.createElement("p");
+details.textContent =
+  "Category: " + (job.jobCategory || "Not specified") +
+  " | City: " + (job.jobCity || "Not specified") +
+  " | Country: " + (job.jobCountry || "Not specified");
+
+jobCard.appendChild(details);
 
       const offersHeading = document.createElement("h4");
       offersHeading.textContent =
