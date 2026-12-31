@@ -767,6 +767,7 @@ async function loadApprovedJobs() {
           await addDoc(collection(db, "offers"), {
             jobId: jobDoc.id,
             professionalId: auth.currentUser.uid,
+           professionalName: auth.currentUser.displayName || auth.currentUser.email,
             customerId: job.createdBy,
             amount: amount,
             message: message.trim(),
