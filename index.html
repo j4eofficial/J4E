@@ -51,6 +51,27 @@ button:hover,.btn:hover{background:#ffad58}
 .empty{text-align:center;color:var(--muted);padding:30px;background:white;border-radius:10px}
 footer{background:#080b12;color:white;text-align:center;padding:30px 15px;margin-top:45px}
 footer p{color:#cbd5e1;font-size:13px}
+
+/* J4E home dashboard */
+.dashboard{max-width:1200px;margin:30px auto 42px;padding:0 18px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dash-card{min-height:205px;border-radius:16px;padding:22px;display:flex;align-items:center;gap:17px;box-shadow:0 8px 24px #10213b18;border:1px solid #dbeafe;background:linear-gradient(135deg,#fff,#eaf4ff)}
+.dash-card:nth-child(2){background:linear-gradient(135deg,#f1fff4,#d9f8e2)}
+.dash-card:nth-child(3){background:linear-gradient(135deg,#fff8ed,#ffebd1)}
+.dash-card:nth-child(4){background:linear-gradient(135deg,#f8f1ff,#e9ddff)}
+.dash-card:nth-child(5){background:linear-gradient(135deg,#effffc,#d9f8f0)}
+.dash-card:nth-child(6){background:linear-gradient(135deg,#eff6ff,#dceaff)}
+.dash-icon{font-size:48px;min-width:65px;text-align:center}
+.dash-card h3{font-size:20px;margin:0 0 8px;color:#10264a}
+.dash-card p{font-size:13px;line-height:1.45;color:#475569;margin:0 0 13px}
+.dash-card button{padding:10px 19px;background:#145bd7;color:white}
+.trust-strip{max-width:1200px;margin:0 auto 36px;padding:17px 22px;background:#e6f1ff;border-radius:13px;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;color:#173c78;font-weight:bold}
+.app-section{display:none}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.back-home{background:#e6efff;color:#17458b}
+@media(max-width:850px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-card{min-height:185px}}
+@media(max-width:560px){.dashboard-grid{grid-template-columns:1fr}.dash-card{min-height:150px}.hero{padding:38px 16px}.hero p br{display:none}}
+
 @media(max-width:750px){.products{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:550px){
  .modes,.products,.formgrid{grid-template-columns:1fr}
@@ -74,12 +95,11 @@ footer p{color:#cbd5e1;font-size:13px}
   <button onclick="showLogin()">Login</button>
   <button onclick="showSignup()">Sign Up</button>
  </div>
-
- <a href="#home">Home</a>
- <a href="#professionals">Find Professionals</a>
- <a href="#post-job">Post a Job</a>
- <a href="#join">Join as Professional</a>
- <a href="#how">How It Works</a>
+ <a href="#home" onclick="showJ4EHome();return false;">Home</a>
+ <a href="#professionals" onclick="openJ4ESection('professionals');return false;">Find Professionals</a>
+ <a href="#post-job" onclick="openJ4ESection('post-job');return false;">Post a Job</a>
+ <a href="#join" onclick="openJ4ESection('join');return false;">Join as Professional</a>
+ <a href="#how" onclick="openJ4ESection('how');return false;">How It Works</a>
 </nav>
  <div id="authForms" style="display:none; padding:20px; text-align:center;">
   <div id="loginForm">
@@ -101,13 +121,26 @@ footer p{color:#cbd5e1;font-size:13px}
 <p id="authMessage"></p>
 </div>
 <section class="hero" id="home">
- <h1>Find Professionals. Get Work Done.</h1>
-<p>Connect with trusted professionals and customers<br>across Pakistan, Saudi Arabia and UAE.</p>
-<a class="btn" href="#professionals">Find Professionals</a>
+ <h1>J4E — ALL PROFESSIONS, ONE PLATFORM</h1>
+ <p>Connect • Trade • Grow Across Borders<br>Find trusted professionals and opportunities across Pakistan, Saudi Arabia and UAE.</p>
+ <a class="btn" href="#j4e-dashboard" onclick="showJ4EHome();return false;">Explore J4E →</a>
 </section>
-<section class="container" id="professionals">
+<section class="dashboard" id="j4e-dashboard">
+ <div class="heading"><h2>Welcome to J4E</h2><p>Choose where you want to go. Each section opens separately.</p></div>
+ <div class="dashboard-grid">
+  <article class="dash-card"><div class="dash-icon">🔧</div><div><h3>Find Professional Services</h3><p>Plumber, Electrician, Painter and more.</p><button onclick="openJ4ESection('professionals')">Enter →</button></div></article>
+  <article class="dash-card"><div class="dash-icon">👷</div><div><h3>Available Professionals</h3><p>Explore approved professionals and their skills.</p><button onclick="openJ4ESection('professionals','approvedProfessionals')">Enter →</button></div></article>
+  <article class="dash-card"><div class="dash-icon">🧰</div><div><h3>Post a Job</h3><p>Describe your work and receive offers.</p><button onclick="openJ4ESection('post-job')">Enter →</button></div></article>
+  <article class="dash-card"><div class="dash-icon">🧑‍🔧</div><div><h3>Join as Professional</h3><p>Register your profile and find more work.</p><button onclick="openJ4ESection('join')">Enter →</button></div></article>
+  <article class="dash-card"><div class="dash-icon">🛍️</div><div><h3>Explore Products</h3><p>Browse products to buy, sell or exchange.</p><button onclick="openJ4ESection('marketplace')">Enter →</button></div></article>
+  <article class="dash-card"><div class="dash-icon">📦</div><div><h3>List Your Product</h3><p>Sell your item or start an auction.</p><button onclick="openJ4ESection('sell')">Enter →</button></div></article>
+ </div>
+</section>
+<div class="trust-strip"><span>🛡️ Secure & Trusted</span><span>🌐 International Marketplace</span><span>🤝 Connect Across Borders</span><span>🎧 Customer Support</span></div>
+<section class="container app-section" id="professionals">
  <div class="heading">
   <h2>Find Professional Services</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
   <p>Choose the professional service you need.</p>
  </div>
 <div class="modes">
@@ -164,10 +197,11 @@ footer p{color:#cbd5e1;font-size:13px}
   <p>Loading professionals...</p>
 </div>
 </section>
- <section class="container" id="post-job">
+ <section class="container app-section" id="post-job">
  <div class="panel">
   <div class="heading">
    <h2>Post a Job</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
    <p>Describe your work and receive offers from professionals.</p>
   </div>
 
@@ -233,10 +267,11 @@ footer p{color:#cbd5e1;font-size:13px}
   </form>
  </div>
 </section>
-<section class="container" id="available-jobs">
+<section class="container app-section" id="available-jobs">
   <div class="panel">
     <div class="heading">
       <h2>Available Jobs</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
       <p>Browse jobs posted by customers.</p>
     </div>
 
@@ -246,10 +281,11 @@ footer p{color:#cbd5e1;font-size:13px}
   </div>
 </section>
  
-<section class="container" id="my-jobs">
+<section class="container app-section" id="my-jobs">
   <div class="panel">
     <div class="heading">
       <h2>My Jobs & Offers</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
       <p>View your posted jobs and professional offers.</p>
     </div>
 
@@ -259,9 +295,10 @@ footer p{color:#cbd5e1;font-size:13px}
   </div>
 </section>
 
-<section class="container" id="marketplace">
+<section class="container app-section" id="marketplace">
  <div class="heading">
   <h2>Explore Products</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
   <p>Find products listed by marketplace members.</p>
  </div>
  <div class="filters">
@@ -279,10 +316,11 @@ footer p{color:#cbd5e1;font-size:13px}
  <div id="empty" class="empty hidden">No matching products found.</div>
 </section>
 
-<section class="container" id="sell">
+<section class="container app-section" id="sell">
  <div class="panel">
   <div class="heading">
    <h2>List Your Product</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
    <p>Create a product listing for buyers across our three countries.</p>
   </div>
   <form id="listingForm">
@@ -352,9 +390,10 @@ footer p{color:#cbd5e1;font-size:13px}
   <p id="formMessage" class="meta"></p>
  </div>
 </section>
-<section class="container" id="join">
+<section class="container app-section" id="join">
   <div class="heading">
     <h2>Join as a Professional</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
     <p>Register your professional profile on J4E.</p>
   </div>
 
@@ -395,9 +434,10 @@ footer p{color:#cbd5e1;font-size:13px}
     <button type="submit">Register as Professional</button>
   </form>
 </section>
-<section class="container" id="how">
+<section class="container app-section" id="how">
  <div class="heading">
   <h2>How J4E Works</h2>
+  <button type="button" class="back-home" onclick="showJ4EHome()">← Back to Home</button>
   <p>Simple product trading across borders.</p>
  </div>
  <div class="modes">
@@ -414,6 +454,22 @@ footer p{color:#cbd5e1;font-size:13px}
  <p>© 2026 J4E. All rights reserved.</p>
 </footer>
 
+<script>
+function showJ4EHome(){
+ document.getElementById('j4e-dashboard').style.display='block';
+ document.querySelectorAll('.app-section').forEach(s=>s.style.display='none');
+ document.getElementById('home').scrollIntoView({behavior:'smooth'});
+}
+function openJ4ESection(id, targetId){
+ document.getElementById('j4e-dashboard').style.display='none';
+ document.querySelectorAll('.app-section').forEach(s=>s.style.display='none');
+ const section=document.getElementById(id);
+ if(section){section.style.display='block';
+  if(targetId){setTimeout(()=>{const target=document.getElementById(targetId);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+  else section.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+}
+</script>
 <script type="module">
  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
